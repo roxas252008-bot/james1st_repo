@@ -1,262 +1,274 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Can We Talk, Rica?</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday</title>
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans&family=Pacifico&display=swap");
+
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: linear-gradient(160deg, #2b2d42, #4a4e69, #9a8c98);
-  font-family: Georgia, "Times New Roman", serif;
-  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 75px 15px 30px;
+  font-family: "Open Sans", sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  /* Festive Birthday Background with Polka Dots + Sunset Party Gradient */
+  background-color: #ff9a9e;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.35) 12%, transparent 13%),
+    radial-gradient(rgba(255, 224, 102, 0.4) 12%, transparent 13%),
+    linear-gradient(135deg, #ff758c 0%, #ff7eb3 25%, #ffd166 60%, #70d6ff 100%);
+  background-size: 60px 60px, 60px 60px, 100% 100%;
+  background-position: 0 0, 30px 30px, 0 0;
+  background-attachment: fixed;
+  transition: background 0.5s ease;
 }
 
+body.play-music {
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.4) 12%, transparent 13%),
+    radial-gradient(rgba(255, 190, 11, 0.4) 12%, transparent 13%),
+    linear-gradient(135deg, #8338ec 0%, #ff006e 45%, #ffbe0b 100%);
+}
+
+/* Party Bunting Flags sa Taas */
+.bunting {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-top: 5px solid #ffffff;
+  z-index: 3;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+}
+
+.bunting i {
+  flex: 0 0 42px;
+  height: 52px;
+  background: #ff5d8f;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.bunting i:nth-child(4n+2) { background: #ffbe0b; }
+.bunting i:nth-child(4n+3) { background: #3a86ff; }
+.bunting i:nth-child(4n) { background: #8ac926; }
+
+/* Background Confetti & Balloons Container */
+.party-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 18px;
+  opacity: 0.9;
+  border-radius: 3px;
+  animation: confettiFall linear infinite;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  font-size: 2.5rem;
+  opacity: 0.85;
+  animation: balloonFloat linear infinite;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,0.15));
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) scale(1);
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg) scale(0.9);
+  }
+}
+
+@keyframes balloonFloat {
+  0% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-55vh) rotate(6deg);
+  }
+  100% {
+    transform: translateY(-120vh) rotate(-6deg);
+  }
+}
+
+/* Birthday Card */
 .card {
+  background: rgba(255, 252, 245, 0.96);
+  backdrop-filter: blur(8px);
+  color: #333;
+  border: 6px dashed #ff5d8f;
+  border-radius: 28px;
+  min-height: 80vh;
+  max-height: 85vh;
+  width: 90vw;
+  max-width: 950px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22), 0 0 0 8px rgba(255, 255, 255, 0.45);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5em;
+  overflow: auto;
   position: relative;
   z-index: 2;
-  width: min(90vw, 460px);
-  padding: 40px 28px;
-  text-align: center;
-  background: rgba(255,255,255,.94);
-  border-radius: 24px;
-  box-shadow: 0 20px 50px rgba(0,0,0,.35);
-  animation: fade 1.2s ease both;
 }
 
-@keyframes fade {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+.card img.birthday {
+  width: 100%;
+  max-height: 38vh;
+  object-fit: contain;
+  border-radius: 18px;
+  flex-shrink: 0;
 }
 
-.icon {
-  font-size: 3rem;
-  animation: beat 1.6s ease-in-out infinite;
+.text {
+  padding: 0 1em;
 }
 
-@keyframes beat {
-  50% { transform: scale(1.15); }
+.cake {
+  font-size: 3.5rem;
+  display: inline-block;
+  animation: bounce 0.9s infinite alternate ease-in-out;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-10px) scale(1.08); }
 }
 
 h1 {
-  color: #4a4e69;
-  font-size: 1.8rem;
-  margin: 10px 0 6px;
+  font-family: "Pacifico", cursive;
+  font-weight: 400;
+  color: #e0307a;
+  font-size: 2.6rem;
+  margin: 0.2em 0;
+  text-shadow: 2px 3px 0 #ffe066;
 }
 
-.names {
-  color: #9a8c98;
-  margin-bottom: 18px;
+.hbd {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #8338ec;
+  background: #fff0f6;
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin: 0.4em 0 0.8em;
+  border: 2px solid #ffc2d1;
 }
 
-#message {
-  color: #2b2d42;
-  line-height: 1.7;
-  min-height: 7em;
-  margin-bottom: 22px;
-}
-
-.buttons {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-button {
-  border: none;
-  padding: 12px 22px;
-  border-radius: 999px;
+p {
+  line-height: 1.75;
   font-size: 1rem;
-  cursor: pointer;
-  transition: transform .15s;
+  color: #444;
 }
 
-button:hover {
-  transform: scale(1.05);
+audio {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 1em;
+  border-radius: 30px;
 }
 
-#next {
-  background: #e5989b;
-  color: white;
+@media only screen and (min-width: 1000px) {
+  .card {
+    flex-direction: row-reverse;
+    align-items: center;
+    padding: 2em;
+  }
+  .card img.birthday {
+    width: 48%;
+    max-height: 100%;
+  }
+  .text {
+    width: 52%;
+    max-height: 100%;
+    overflow: auto;
+  }
 }
 
-#talk {
-  background: #4a4e69;
-  color: white;
-  display: none;
-}
-
-#time {
-  background: #dad7cd;
-  color: #2b2d42;
-  display: none;
-}
-
-#reply {
-  margin-top: 20px;
-  color: #4a4e69;
-  min-height: 3em;
-  line-height: 1.5;
-}
-
-.float {
-  position: fixed;
-  bottom: -40px;
-  z-index: 1;
-  pointer-events: none;
-  animation: rise linear forwards;
-}
-
-@keyframes rise {
-  to {
-    transform: translateY(-115vh) rotate(20deg);
-    opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .confetti, .balloon, .cake {
+    animation: none;
   }
 }
 </style>
 </head>
-
 <body>
+  <!-- Party Bunting sa Taas -->
+  <div class="bunting" id="bunting"></div>
 
-<div class="card">
-  <div class="icon">💌</div>
+  <!-- Animated Balloons & Confetti sa Background -->
+  <div class="party-bg" id="party-bg"></div>
 
-  <h1>Can We Talk, Rica?</h1>
-
-  <div class="names" id="names"></div>
-
-  <p id="message"></p>
-
-  <div class="buttons">
-    <button id="next">Next →</button>
-    <button id="talk">Let's talk 💬</button>
-    <button id="time">No, I'm not ready ☹️</button>
-  </div>
-
-  <p id="reply"></p>
-</div>
+  <!-- Birthday Card -->
+  <div class="card">
+    <img src="https://github.com/DzarelDeveloper/Img/blob/main/ulangtahun.jpg?raw=true" alt="birthday" class="birthday">
+    <div class="text">
+      <div class="cake">🎂</div>
+      <h1>Happy Birthday!</h1>
+      <div class="hbd">🎈 Hi baby Ashley! 🎈</div>
+      <p>
+        Hi baby, happy birthday to you! Kahit LDR lang tayo, mahal na mahal pa rin kita. Kahit matampuhin ka minsan, ayos lang sa akin iyon dahil mahal kita.
+        <br><br>
+        Mabuhay ka po, baby! More blessings to come. at sana hindi tayo maghiwalay kahit ano pang pagsubok ang dumating sa relationship natin. Kahit maging busy o tahimik minsan ang chat natin, hindi tayo susuko. Mahal na mahal kita!
+        <br><br>
+        I love you so much, baby ko! Sana magtagal pa tayo at umabot sa punto na magkikita na tayo nang personal
+        at higit sa lahat baby ang sarap mo subra baby🥵🥵🥵🥵 hindi talaga mawawala ang libog baby🥵🥵🥵 i love you so much baby ang sarap sarap mo baby ko🥵🥵🥵 pag mag kita tayo kantutan talaga tayo baby🥵🥵🥵🥵 ughhh shittt sarap ko subra baby🥵🥵🥵🥵🎉❤️
+      </p>
 
 <script>
-// EDIT THESE
-const fromName = "Me";
-const toName = "Rica";
-
-const messages = [
-  "I've thought about us a lot lately, and I wanted to say this honestly.",
-  "I'm sorry for the ways I hurt you. I've had time to reflect and grow.",
-  "I'm not asking you to forget what happened. I'm asking if you'd be open to talking.",
-  "I miss your laugh, our conversations, and the way you made me better.",
-  "Whatever your answer is, yes or no, I'd really like to hear it. Please just let me know."
-];
-
-const talkReply =
-  "Thank you. Message me whenever you're ready. 💙";
-
-const timeReply =
-  "Thank you for being honest with me. I respect your answer, and I wish you the very best. 💙";
-
-// ELEMENTS
-const names = document.getElementById("names");
-const msgEl = document.getElementById("message");
-const nextBtn = document.getElementById("next");
-const talkBtn = document.getElementById("talk");
-const timeBtn = document.getElementById("time");
-const replyEl = document.getElementById("reply");
-
-names.textContent = "From " + fromName + " to " + toName;
-
-let msgIndex = 0;
-let typer;
-
-function typeMessage(text) {
-  clearInterval(typer);
-  msgEl.textContent = "";
-
-  let i = 0;
-
-  typer = setInterval(() => {
-    msgEl.textContent += text[i];
-    i++;
-
-    if (i >= text.length) {
-      clearInterval(typer);
-    }
-  }, 35);
-}
-
-// FIRST MESSAGE
-typeMessage(messages[0]);
-
-// NEXT BUTTON
-nextBtn.addEventListener("click", () => {
-  if (msgIndex >= messages.length - 1) return;
-
-  msgIndex++;
-  replyEl.textContent = "";
-
-  typeMessage(messages[msgIndex]);
-
-  if (msgIndex === messages.length - 1) {
-    nextBtn.style.display = "none";
-    talkBtn.style.display = "inline-block";
-    timeBtn.style.display = "inline-block";
+  // Auto-generate buntings sa taas
+  const bunting = document.getElementById("bunting");
+  for (let i = 0; i < 45; i++) {
+    bunting.appendChild(document.createElement("i"));
   }
-});
 
-// FLOATING EMOJIS
-const emojis = ["💙", "✨", "🥰", "💌"];
+  const partyBg = document.getElementById("party-bg");
+  const colors = ["#ff5d8f", "#ffbe0b", "#3a86ff", "#8ac926", "#9b5de5", "#00bbf9"];
 
-function spawn() {
-  const el = document.createElement("div");
+  for (let i = 0; i < 45; i++) {
+    const conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    conf.style.animationDuration = (Math.random() * 4 + 4) + "s";
+    conf.style.animationDelay = (Math.random() * 5) + "s";
+    partyBg.appendChild(conf);
+  }
 
-  el.className = "float";
-  el.textContent =
-    emojis[Math.floor(Math.random() * emojis.length)];
-
-  el.style.left = Math.random() * 100 + "vw";
-  el.style.fontSize = 16 + Math.random() * 20 + "px";
-  el.style.animationDuration = 6 + Math.random() * 5 + "s";
-
-  document.body.appendChild(el);
-
-  setTimeout(() => el.remove(), 11000);
-}
-
-setInterval(spawn, 700);
-
-// TALK BUTTON
-talkBtn.addEventListener("click", () => {
-  replyEl.textContent = talkReply;
-
+  const balloonIcons = ["🎈", "🎉", "✨", "🎊"];
   for (let i = 0; i < 12; i++) {
-    setTimeout(spawn, i * 80);
+    const bal = document.createElement("div");
+    bal.className = "balloon";
+    bal.textContent = balloonIcons[i % balloonIcons.length];
+    bal.style.left = Math.random() * 95 + "vw";
+    bal.style.animationDuration = (Math.random() * 6 + 8) + "s";
+    bal.style.animationDelay = (Math.random() * 6) + "s";
+    partyBg.appendChild(bal);
   }
-
-  talkBtn.disabled = true;
-  timeBtn.disabled = true;
-});
-
-// NOT READY BUTTON
-timeBtn.addEventListener("click", () => {
-  replyEl.textContent = timeReply;
-
-  talkBtn.disabled = true;
-  timeBtn.disabled = true;
-});
 </script>
-
 </body>
 </html>
