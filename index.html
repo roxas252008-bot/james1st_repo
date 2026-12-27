@@ -233,6 +233,13 @@ body:not(.opened) .card{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.open-btn,.sway,.twinkle{animation:none}}
 .back-btn{position:fixed;top:12px;left:12px;z-index:5;font:700 1rem "Open Sans",sans-serif;color:#e0307a;background:#fff;border:2px solid #ffc2d1;border-radius:50px;padding:8px 18px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 body:not(.opened) .back-btn{visibility:hidden}
+
+/* ===== SCROLL DOWN HINT ===== */
+.scroll-hint{position:fixed;z-index:4;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 1.35rem "Caveat",cursive;white-space:nowrap;color:#fff;background:#2487ff;border:3px solid #fff;border-radius:40px;padding:6px 22px 8px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:opacity .3s,visibility .3s}
+.scroll-hint span{font-size:1.2rem;line-height:1;animation:nudge .8s ease-in-out infinite alternate}
+@keyframes nudge{to{transform:translateY(6px)}}
+.scroll-hint.gone,body:not(.opened) .scroll-hint{opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:reduce){.scroll-hint span{animation:none}}
 </style>
 </head>
 <body>
@@ -286,6 +293,8 @@ body:not(.opened) .back-btn{visibility:hidden}
     </div>
   </div>
 
+  <button class="scroll-hint gone" id="scrollHint" type="button">Scroll down<span>▼</span></button>
+
 <script>
   // Auto-generate buntings sa taas
   const bunting = document.getElementById("bunting");
@@ -329,6 +338,32 @@ body:not(.opened) .back-btn{visibility:hidden}
   document.getElementById("backBtn").addEventListener("click", () => history.back());
   window.addEventListener("popstate", () => showLetter(location.hash === "#sulat"));
   showLetter(location.hash === "#sulat");
+
+  // "Scroll down" hint: card ang nag-i-scroll sa phone, .text naman sa malaking screen
+  const card = document.querySelector(".card");
+  const text = document.querySelector(".text");
+  const hint = document.getElementById("scrollHint");
+  const scroller = () => text.scrollHeight - text.clientHeight > 4 ? text : card;
+
+  function updateHint() {
+    const el = scroller();
+    const left = el.scrollHeight - el.clientHeight - el.scrollTop;
+    const box = el.getBoundingClientRect();
+    hint.style.left = box.left + box.width / 2 + "px";
+    hint.style.top = Math.min(box.bottom, window.innerHeight) - hint.offsetHeight - 14 + "px";
+    hint.classList.toggle("gone", left < 30);
+  }
+
+  hint.addEventListener("click", () => {
+    const el = scroller();
+    el.scrollBy({ top: el.clientHeight * 0.7, behavior: "smooth" });
+  });
+  [card, text].forEach(el => el.addEventListener("scroll", updateHint));
+  window.addEventListener("scroll", updateHint);
+  window.addEventListener("resize", updateHint);
+  window.addEventListener("load", updateHint);
+  document.querySelector("img.birthday").addEventListener("load", updateHint);
+  updateHint();
 </script>
 </body>
 </html>
