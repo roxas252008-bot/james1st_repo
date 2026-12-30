@@ -1,369 +1,129 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="tl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday</title>
+<title>Gising Alarm</title>
 <style>
-
-/* ===== INTRO ===== */
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Dancing+Script:wght@700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans&family=Pacifico&display=swap");
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 75px 15px 30px;
-  font-family: "Open Sans", sans-serif;
-  overflow-x: hidden;
-  position: relative;
-  /* Festive Birthday Background with Polka Dots + Sunset Party Gradient */
-  background-color: #ff9a9e;
-  background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.35) 12%, transparent 13%),
-    radial-gradient(rgba(255, 224, 102, 0.4) 12%, transparent 13%),
-    linear-gradient(135deg, #ff758c 0%, #ff7eb3 25%, #ffd166 60%, #70d6ff 100%);
-  background-size: 60px 60px, 60px 60px, 100% 100%;
-  background-position: 0 0, 30px 30px, 0 0;
-  background-attachment: fixed;
-  transition: background 0.5s ease;
-}
-
-body.play-music {
-  background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.4) 12%, transparent 13%),
-    radial-gradient(rgba(255, 190, 11, 0.4) 12%, transparent 13%),
-    linear-gradient(135deg, #8338ec 0%, #ff006e 45%, #ffbe0b 100%);
-}
-
-/* Party Bunting Flags sa Taas */
-.bunting {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-  border-top: 5px solid #ffffff;
-  z-index: 3;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
-}
-
-.bunting i {
-  flex: 0 0 42px;
-  height: 52px;
-  background: #ff5d8f;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
-.bunting i:nth-child(4n+2) { background: #ffbe0b; }
-.bunting i:nth-child(4n+3) { background: #3a86ff; }
-.bunting i:nth-child(4n) { background: #8ac926; }
-
-/* Background Confetti & Balloons Container */
-.party-bg {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.confetti {
-  position: absolute;
-  top: -20px;
-  width: 12px;
-  height: 18px;
-  opacity: 0.9;
-  border-radius: 3px;
-  animation: confettiFall linear infinite;
-}
-
-.balloon {
-  position: absolute;
-  bottom: -100px;
-  font-size: 2.5rem;
-  opacity: 0.85;
-  animation: balloonFloat linear infinite;
-  filter: drop-shadow(0 5px 8px rgba(0,0,0,0.15));
-}
-
-@keyframes confettiFall {
-  0% {
-    transform: translateY(-10vh) rotate(0deg) scale(1);
-  }
-  100% {
-    transform: translateY(110vh) rotate(720deg) scale(0.9);
-  }
-}
-
-@keyframes balloonFloat {
-  0% {
-    transform: translateY(0) rotate(-6deg);
-  }
-  50% {
-    transform: translateY(-55vh) rotate(6deg);
-  }
-  100% {
-    transform: translateY(-120vh) rotate(-6deg);
-  }
-}
-
-/* Birthday Card */
-.card {
-  background: rgba(255, 252, 245, 0.96);
-  backdrop-filter: blur(8px);
-  color: #333;
-  border: 6px dashed #ff5d8f;
-  border-radius: 28px;
-  min-height: 80vh;
-  max-height: 85vh;
-  width: 90vw;
-  max-width: 950px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22), 0 0 0 8px rgba(255, 255, 255, 0.45);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.5em;
-  overflow: auto;
-  position: relative;
-  z-index: 2;
-}
-
-.card img.birthday {
-  width: 100%;
-  max-height: 38vh;
-  object-fit: contain;
-  border-radius: 18px;
-  flex-shrink: 0;
-}
-
-.text {
-  padding: 0 1em;
-}
-
-.cake {
-  font-size: 3.5rem;
-  display: inline-block;
-  animation: bounce 0.9s infinite alternate ease-in-out;
-}
-
-@keyframes bounce {
-  from { transform: translateY(0) scale(1); }
-  to { transform: translateY(-10px) scale(1.08); }
-}
-
-h1 {
-  font-family: "Pacifico", cursive;
-  font-weight: 400;
-  color: #e0307a;
-  font-size: 2.6rem;
-  margin: 0.2em 0;
-  text-shadow: 2px 3px 0 #ffe066;
-}
-
-.hbd {
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: #8338ec;
-  background: #fff0f6;
-  display: inline-block;
-  padding: 6px 18px;
-  border-radius: 50px;
-  margin: 0.4em 0 0.8em;
-  border: 2px solid #ffc2d1;
-}
-
-p {
-  line-height: 1.75;
-  font-size: 1rem;
-  color: #444;
-}
-
-audio {
-  width: 100%;
-  max-width: 300px;
-  margin-top: 1em;
-  border-radius: 30px;
-}
-
-@media only screen and (min-width: 1000px) {
-  .card {
-    flex-direction: row-reverse;
-    align-items: center;
-    padding: 2em;
-  }
-  .card img.birthday {
-    width: 48%;
-    max-height: 100%;
-  }
-  .text {
-    width: 52%;
-    max-height: 100%;
-    overflow: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .confetti, .balloon, .cake {
-    animation: none;
-  }
-}
-
-.intro{position:fixed;inset:0;z-index:10;background:#fbe9ea;display:flex;justify-content:center;overflow:auto;transition:opacity .6s,visibility .6s}
-.intro.hide{opacity:0;visibility:hidden}
-.intro-inner{margin:auto;width:min(100%,440px);padding:8px 12px 24px;text-align:center}
-.intro svg{display:block;width:100%;height:auto;max-height:78vh}
-.open-btn{font:700 1.5rem "Caveat",cursive;color:#fff;background:#e8628f;border:0;border-radius:50px;padding:12px 30px;margin-top:8px;cursor:pointer;box-shadow:0 6px 0 #bd3f6b;animation:pulse 1.4s infinite}
-.open-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #bd3f6b}
-@keyframes pulse{50%{scale:1.06}}
-.sway{animation:sway 3s ease-in-out infinite alternate;transform-origin:200px 520px}
-@keyframes sway{from{rotate:-2deg}to{rotate:2deg}}
-.twinkle{animation:twinkle 1.6s ease-in-out infinite alternate}
-@keyframes twinkle{to{opacity:.35}}
-body:not(.opened) .card{visibility:hidden}
-@media (prefers-reduced-motion:reduce){.open-btn,.sway,.twinkle{animation:none}}
-.back-btn{position:fixed;top:12px;left:12px;z-index:5;font:700 1rem "Open Sans",sans-serif;color:#e0307a;background:#fff;border:2px solid #ffc2d1;border-radius:50px;padding:8px 18px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-body:not(.opened) .back-btn{visibility:hidden}
-
-/* ===== SCROLL DOWN HINT ===== */
-.scroll-hint{position:fixed;z-index:4;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 1.35rem "Caveat",cursive;white-space:nowrap;color:#fff;background:#2487ff;border:3px solid #fff;border-radius:40px;padding:6px 22px 8px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:opacity .3s,visibility .3s}
-.scroll-hint span{font-size:1.2rem;line-height:1;animation:nudge .8s ease-in-out infinite alternate}
-@keyframes nudge{to{transform:translateY(6px)}}
-.scroll-hint.gone,body:not(.opened) .scroll-hint{opacity:0;visibility:hidden}
-@media (prefers-reduced-motion:reduce){.scroll-hint span{animation:none}}
+  body { margin:0; background:#111; color:#fff; font-family:sans-serif; text-align:center; padding:16px }
+  input, button { font-size:22px; padding:10px 16px; margin:6px }
+  #msg { font-size:30px; margin:12px }
+  #box { position:relative; display:inline-block; max-width:100% }
+  video { width:480px; max-width:100%; transform:scaleX(-1); display:block }
+  #line { position:absolute; left:0; right:0; top:25%; border-top:4px dashed red; display:none }
 </style>
 </head>
 <body>
-  <!-- Intro -->
-  <div class="intro" id="intro"><div class="intro-inner">
-<svg viewBox="0 0 400 540" role="img" aria-label="Happy Birthday, baby Ashley">
-<path d="M0 12Q200 74 400 12" fill="none" stroke="#9a8578" stroke-width="1.5"/><path d="M8 16h30v12q-2 18-15 20q-13-2-15-20z" fill="#8fd0c4"/><circle cx="18" cy="28" r="2.5" fill="#fff" opacity=".7"/><circle cx="29" cy="37" r="2" fill="#fff" opacity=".7"/><path d="M47 26h30v12q-2 18-15 20q-13-2-15-20z" fill="#f7a8bd"/><circle cx="57" cy="38" r="2.5" fill="#fff" opacity=".7"/><circle cx="68" cy="47" r="2" fill="#fff" opacity=".7"/><path d="M86 34h30v12q-2 18-15 20q-13-2-15-20z" fill="#fbd56b"/><circle cx="96" cy="46" r="2.5" fill="#fff" opacity=".7"/><circle cx="107" cy="55" r="2" fill="#fff" opacity=".7"/><path d="M125 39h30v12q-2 18-15 20q-13-2-15-20z" fill="#8fd0c4"/><circle cx="135" cy="51" r="2.5" fill="#fff" opacity=".7"/><circle cx="146" cy="60" r="2" fill="#fff" opacity=".7"/><path d="M164 43h30v12q-2 18-15 20q-13-2-15-20z" fill="#f7a8bd"/><circle cx="174" cy="55" r="2.5" fill="#fff" opacity=".7"/><circle cx="185" cy="64" r="2" fill="#fff" opacity=".7"/><path d="M203 43h30v12q-2 18-15 20q-13-2-15-20z" fill="#fbd56b"/><circle cx="213" cy="55" r="2.5" fill="#fff" opacity=".7"/><circle cx="224" cy="64" r="2" fill="#fff" opacity=".7"/><path d="M242 42h30v12q-2 18-15 20q-13-2-15-20z" fill="#8fd0c4"/><circle cx="252" cy="54" r="2.5" fill="#fff" opacity=".7"/><circle cx="263" cy="63" r="2" fill="#fff" opacity=".7"/><path d="M281 39h30v12q-2 18-15 20q-13-2-15-20z" fill="#f7a8bd"/><circle cx="291" cy="51" r="2.5" fill="#fff" opacity=".7"/><circle cx="302" cy="60" r="2" fill="#fff" opacity=".7"/><path d="M320 33h30v12q-2 18-15 20q-13-2-15-20z" fill="#fbd56b"/><circle cx="330" cy="45" r="2.5" fill="#fff" opacity=".7"/><circle cx="341" cy="54" r="2" fill="#fff" opacity=".7"/><path d="M359 25h30v12q-2 18-15 20q-13-2-15-20z" fill="#8fd0c4"/><circle cx="369" cy="37" r="2.5" fill="#fff" opacity=".7"/><circle cx="380" cy="46" r="2" fill="#fff" opacity=".7"/>
-<text x="200" y="130" text-anchor="middle" font-family="Caveat,cursive" font-size="68" fill="#97659f">happy</text>
-<text x="200" y="205" text-anchor="middle" font-family="Dancing Script,cursive" font-weight="700" font-size="82"><tspan fill="#ee6f62">B</tspan><tspan fill="#f39a4a">i</tspan><tspan fill="#4fb3a5">r</tspan><tspan fill="#a9b83f">t</tspan><tspan fill="#ee8fb0">h</tspan><tspan fill="#f2c53d">d</tspan><tspan fill="#a58cc4">a</tspan><tspan fill="#f39a4a">y</tspan></text>
-<text x="200" y="262" text-anchor="middle" font-family="Dancing Script,cursive" font-weight="700" font-size="54" fill="#52b6cf">Ashley</text>
-<g transform="translate(40 330) scale(1.3)"><path class="twinkle" style="animation-delay:0s" d="M0-10L3-3L10-2.500L4.500 2.500L6 10L0 6L-6 10L-4.500 2.500L-10-2.500L-3-3Z" fill="#fbd56b"/></g><g transform="translate(362 315) scale(1.1)"><path class="twinkle" style="animation-delay:0.4s" d="M0-10L3-3L10-2.500L4.500 2.500L6 10L0 6L-6 10L-4.500 2.500L-10-2.500L-3-3Z" fill="#8fd0c4"/></g><g transform="translate(55 420) scale(0.9)"><path class="twinkle" style="animation-delay:0.8s" d="M0-10L3-3L10-2.500L4.500 2.500L6 10L0 6L-6 10L-4.500 2.500L-10-2.500L-3-3Z" fill="#f7a8bd"/></g><g transform="translate(345 410) scale(1.4)"><path class="twinkle" style="animation-delay:0.2s" d="M0-10L3-3L10-2.500L4.500 2.500L6 10L0 6L-6 10L-4.500 2.500L-10-2.500L-3-3Z" fill="#f7a8bd"/></g><g transform="translate(30 500) scale(1.2)"><path class="twinkle" style="animation-delay:1s" d="M0-10L3-3L10-2.500L4.500 2.500L6 10L0 6L-6 10L-4.500 2.500L-10-2.500L-3-3Z" fill="#8fd0c4"/></g><g transform="translate(368 505) scale(1.0)"><path class="twinkle" style="animation-delay:0.6s" d="M0-10L3-3L10-2.500L4.500 2.500L6 10L0 6L-6 10L-4.500 2.500L-10-2.500L-3-3Z" fill="#fbd56b"/></g><g transform="translate(95 285) scale(0.7)"><path class="twinkle" style="animation-delay:1.2s" d="M0-10L3-3L10-2.500L4.500 2.500L6 10L0 6L-6 10L-4.500 2.500L-10-2.500L-3-3Z" fill="#f7a8bd"/></g><g transform="translate(310 270) scale(0.7)"><path class="twinkle" style="animation-delay:0.3s" d="M0-10L3-3L10-2.500L4.500 2.500L6 10L0 6L-6 10L-4.500 2.500L-10-2.500L-3-3Z" fill="#fbd56b"/></g>
-<g class="sway">
- <g fill="none" stroke="#8a756b" stroke-width="1.5"><path d="M152 455Q110 420 105 370M250 455Q285 420 275 362M250 455Q310 440 318 392"/></g>
- <ellipse cx="105" cy="338" rx="27" ry="33" fill="#8fd0c4"/><ellipse cx="275" cy="328" rx="28" ry="35" fill="#f7a8bd"/><ellipse cx="320" cy="362" rx="24" ry="30" fill="#fbd56b"/>
- <path d="M248 505q50 0 36-45" fill="none" stroke="#e9a15f" stroke-width="15" stroke-linecap="round"/>
- <ellipse cx="200" cy="482" rx="55" ry="48" fill="#f0ad6b"/><ellipse cx="200" cy="493" rx="30" ry="33" fill="#fde3c4"/>
- <ellipse cx="153" cy="458" rx="12" ry="17" fill="#f0ad6b"/><ellipse cx="249" cy="458" rx="12" ry="17" fill="#f0ad6b"/>
- <path d="M152 390L150 340L188 362ZM248 390L250 340L212 362Z" fill="#f0ad6b"/>
- <ellipse cx="200" cy="405" rx="57" ry="47" fill="#f0ad6b"/>
- <path d="M175 365L200 305L225 365Q200 374 175 365Z" fill="#a58cc4"/><circle cx="200" cy="304" r="8" fill="#fbd56b"/><circle cx="195" cy="345" r="4" fill="#fff"/><circle cx="208" cy="357" r="3" fill="#fff"/>
- <g fill="none" stroke="#5b3a2e" stroke-width="3.500" stroke-linecap="round"><path d="M170 402q9-11 18 0M212 402q9-11 18 0M190 420q5 8 10 0q5 8 10 0"/></g>
- <circle cx="163" cy="418" r="8" fill="#f58f8f" opacity=".6"/><circle cx="237" cy="418" r="8" fill="#f58f8f" opacity=".6"/>
- <ellipse cx="180" cy="526" rx="18" ry="10" fill="#fde3c4"/><ellipse cx="220" cy="526" rx="18" ry="10" fill="#fde3c4"/>
-</g></svg>
-    <button class="open-btn" id="openBtn" type="button">💌 Pindotin mo baby ughh🥵</button>
-  </div></div>
-
-  <!-- Party Bunting sa Taas -->
-  <div class="bunting" id="bunting"></div>
-
-  <!-- Animated Balloons & Confetti sa Background -->
-  <div class="party-bg" id="party-bg"></div>
-
-  <button class="back-btn" id="backBtn" type="button">← Bumalik</button>
-
-  <!-- Birthday Card -->
-  <div class="card">
-    <img src="https://github.com/DzarelDeveloper/Img/blob/main/ulangtahun.jpg?raw=true" alt="birthday" class="birthday">
-    <div class="text">
-      <div class="cake">🎉🎂</div>
-      <h1>Happy Birthday!</h1>
-      <div class="hbd">🎉🎈 Hi baby Ashley! 🎉🎈</div>
-      <p>
-        Hi baby, happy birthday to you🥳! Kahit LDR lang tayo, mahal na mahal pa rin kita🥰. Kahit matampuhin ka minsan, ayos lang sa akin iyon dahil mahal kita🥰🥰.
-        <br><br>
-        Mabuhay ka po, baby! More blessings to come. at sana hindi tayo maghiwalay kahit ano pang pagsubok ang dumating sa relationship natin. Kahit maging busy o tahimik minsan ang chat natin, hindi tayo susuko. Mahal na mahal kita! at ang wish ko sayo baby sana hindi ka mag bago at hindi ka mag sasawa sakin i love you so much baby🥰🥰🥰
-        <br><br>
-        I love you so much, baby ko! Sana magtagal pa tayo at umabot sa punto na magkikita na tayo nang personal
-        at higit sa lahat baby ang sarap mo subra baby🥵🥵🥵🥵 hindi talaga mawawala ang libog baby🥵🥵🥵 i love you so much baby ang sarap sarap mo baby ko🥵🥵🥵 pag mag kita tayo kantutan talaga tayo baby🥵🥵🥵🥵 ughhh shittt sarap ko subra baby🥵🥵🥵🥵🎉❤️
-      </p>
-    </div>
+  <h1>Gising Alarm</h1>
+  <div id="setup">
+    <input type="time" id="time">
+    <button id="set">I-set</button>
   </div>
-
-  <button class="scroll-hint gone" id="scrollHint" type="button">Scroll down<span>▼</span></button>
+  <div id="msg">Piliin ang oras</div>
+  <input id="code" inputmode="numeric" placeholder="Code sa CR" hidden>
+  <br>
+  <div id="box"><video id="video" autoplay muted playsinline></video><div id="line"></div></div>
 
 <script>
-  // Auto-generate buntings sa taas
-  const bunting = document.getElementById("bunting");
-  for (let i = 0; i < 45; i++) {
-    bunting.appendChild(document.createElement("i"));
+const CR_CODE = "7391", DANCE_SECONDS = 30, JUMPS_NEEDED = 10;
+const $ = id => document.getElementById(id);
+const canvas = document.createElement("canvas");
+canvas.width = 80; canvas.height = 60;
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+let audio, osc, previous, step = 0, danced = 0, jumps = 0, quiet = 0, last = 0;
+
+$("set").onclick = async () => {
+  if (!$("time").value) return;
+  audio = new AudioContext();          // kailangan ng click para payagan ang tunog
+  try {
+    $("video").srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
+  } catch (e) {
+    $("msg").textContent = "Payagan muna ang camera.";
+    return;
   }
+  const [h, m] = $("time").value.split(":").map(Number);
+  const target = new Date();
+  target.setHours(h, m, 0, 0);
+  if (target <= new Date()) target.setDate(target.getDate() + 1);
+  $("setup").hidden = true;
+  $("msg").textContent = "Naka-set: " + $("time").value + ". Huwag isara ang tab.";
+  document.documentElement.requestFullscreen?.();
+  navigator.wakeLock?.request("screen").catch(() => {});
+  const wait = setInterval(() => {
+    if (new Date() >= target) { clearInterval(wait); ring(); }
+  }, 500);
+};
 
-  const partyBg = document.getElementById("party-bg");
-  const colors = ["#ff5d8f", "#ffbe0b", "#3a86ff", "#8ac926", "#9b5de5", "#00bbf9"];
+function ring() {
+  osc = audio.createOscillator();
+  const gain = audio.createGain();
+  gain.gain.value = 1;
+  osc.type = "square";
+  osc.connect(gain).connect(audio.destination);
+  osc.start();
+  step = 1;
+  last = performance.now();
+  setInterval(tick, 100);
+}
 
-  for (let i = 0; i < 45; i++) {
-    const conf = document.createElement("div");
-    conf.className = "confetti";
-    conf.style.left = Math.random() * 100 + "vw";
-    conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    conf.style.animationDuration = (Math.random() * 4 + 4) + "s";
-    conf.style.animationDelay = (Math.random() * 5) + "s";
-    partyBg.appendChild(conf);
+// Bahagi ng pixels na gumalaw, sa buong frame at sa itaas ng pulang linya
+function motion() {
+  ctx.drawImage($("video"), 0, 0, 80, 60);
+  const data = ctx.getImageData(0, 0, 80, 60).data;
+  let all = 0, top = 0;
+  if (previous) {
+    for (let i = 0; i < 4800; i++) {
+      if (Math.abs(data[i * 4 + 1] - previous[i * 4 + 1]) > 30) {
+        all++;
+        if (i < 1200) top++;
+      }
+    }
   }
+  previous = data;
+  return { all: all / 4800, top: top / 1200 };
+}
 
-  const balloonIcons = ["🎈", "🎉", "✨", "🎊"];
-  for (let i = 0; i < 12; i++) {
-    const bal = document.createElement("div");
-    bal.className = "balloon";
-    bal.textContent = balloonIcons[i % balloonIcons.length];
-    bal.style.left = Math.random() * 95 + "vw";
-    bal.style.animationDuration = (Math.random() * 6 + 8) + "s";
-    bal.style.animationDelay = (Math.random() * 6) + "s";
-    partyBg.appendChild(bal);
+function tick() {
+  if (step === 0) return;
+  const now = performance.now(), passed = (now - last) / 1000;
+  last = now;
+  audio.resume();
+  osc.frequency.value = Math.floor(now / 300) % 2 ? 1200 : 800;
+  const move = motion();
+
+  if (step === 1) {
+    if (move.all > 0.08) danced += passed;
+    $("msg").textContent = `SUMAYAW KA! 💃 ${Math.floor(danced)}/${DANCE_SECONDS}`;
+    if (danced >= DANCE_SECONDS) {
+      step = 2;
+      $("code").hidden = false;
+      $("msg").textContent = "Pumunta sa CR 🚽 at i-type ang code";
+    }
+  } else if (step === 3) {
+    if (move.top > 0.08 && quiet >= 3) { jumps++; quiet = 0; }
+    else if (move.top < 0.03) quiet++;
+    $("msg").textContent = `TUMALON lampas sa linya! 🐸 ${jumps}/${JUMPS_NEEDED}`;
+    if (jumps >= JUMPS_NEEDED) stop();
   }
+}
 
-  const intro = document.getElementById("intro");
-  function showLetter(open) {
-    document.body.classList.toggle("opened", open);
-    intro.classList.toggle("hide", open);
+$("code").oninput = () => {
+  if ($("code").value === CR_CODE) {
+    step = 3;
+    $("code").hidden = true;
+    $("line").style.display = "block";
   }
-  document.getElementById("openBtn").addEventListener("click", () => {
-    history.pushState({ letter: true }, "", "#sulat");
-    showLetter(true);
-  });
-  document.getElementById("backBtn").addEventListener("click", () => history.back());
-  window.addEventListener("popstate", () => showLetter(location.hash === "#sulat"));
-  showLetter(location.hash === "#sulat");
+};
 
-  // "Scroll down" hint: card ang nag-i-scroll sa phone, .text naman sa malaking screen
-  const card = document.querySelector(".card");
-  const text = document.querySelector(".text");
-  const hint = document.getElementById("scrollHint");
-  const scroller = () => text.scrollHeight - text.clientHeight > 4 ? text : card;
+function stop() {
+  step = 0;
+  osc.stop();
+  $("video").srcObject.getTracks().forEach(t => t.stop());
+  $("line").style.display = "none";
+  $("msg").textContent = "Magaling! Gising ka na. ☀️";
+}
 
-  function updateHint() {
-    const el = scroller();
-    const left = el.scrollHeight - el.clientHeight - el.scrollTop;
-    const box = el.getBoundingClientRect();
-    hint.style.left = box.left + box.width / 2 + "px";
-    hint.style.top = Math.min(box.bottom, window.innerHeight) - hint.offsetHeight - 14 + "px";
-    hint.classList.toggle("gone", left < 30);
-  }
-
-  hint.addEventListener("click", () => {
-    const el = scroller();
-    el.scrollBy({ top: el.clientHeight * 0.7, behavior: "smooth" });
-  });
-  [card, text].forEach(el => el.addEventListener("scroll", updateHint));
-  window.addEventListener("scroll", updateHint);
-  window.addEventListener("resize", updateHint);
-  window.addEventListener("load", updateHint);
-  document.querySelector("img.birthday").addEventListener("load", updateHint);
-  updateHint();
+window.onbeforeunload = e => { if (step) e.preventDefault(); };
 </script>
 </body>
 </html>
