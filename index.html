@@ -3,127 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gising Alarm</title>
+<title>Happy New Year Baby Ko</title>
+<meta name="claude:search" content="A New Year greeting page with a 5-second countdown followed by animated fireworks. Tap Start to begin, then tap the sky to launch more fireworks.">
 <style>
-  body { margin:0; background:#111; color:#fff; font-family:sans-serif; text-align:center; padding:16px }
-  input, button { font-size:22px; padding:10px 16px; margin:6px }
-  #msg { font-size:30px; margin:12px }
-  #box { position:relative; display:inline-block; max-width:100% }
-  video { width:480px; max-width:100%; transform:scaleX(-1); display:block }
-  #line { position:absolute; left:0; right:0; top:25%; border-top:4px dashed red; display:none }
+  body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:#070b1f;color:#fff;font-family:system-ui,sans-serif;touch-action:manipulation}
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;pointer-events:none}
+  h1{margin:0;padding:0 16px;font-size:clamp(2.2rem,11vw,5rem);color:#ffd54a;text-shadow:0 0 20px #ff9d00}
+  #count{font-size:clamp(6rem,35vw,14rem);font-weight:800;line-height:1}
+  button{pointer-events:auto;font:700 1.2rem system-ui,sans-serif;padding:14px 36px;border:0;border-radius:99px;background:#ffd54a;color:#1b1300}
+  #bg{position:fixed;inset:0;background-size:cover;background-position:bottom}
+  h1,#count{text-shadow:0 0 6px #000,0 0 20px #ff9d00}
 </style>
 </head>
 <body>
-  <h1>Gising Alarm</h1>
-  <div id="setup">
-    <input type="time" id="time">
-    <button id="set">I-set</button>
-  </div>
-  <div id="msg">Piliin ang oras</div>
-  <input id="code" inputmode="numeric" placeholder="Code sa CR" hidden>
-  <br>
-  <div id="box"><video id="video" autoplay muted playsinline></video><div id="line"></div></div>
-
+<div id="bg"></div>
+<canvas id="sky"></canvas>
+<main>
+  <h1 id="title" hidden></h1>
+  <div id="count" aria-live="polite"></div>
+  <button id="btn">Start</button>
+</main>
 <script>
-const CR_CODE = "7391", DANCE_SECONDS = 30, JUMPS_NEEDED = 10;
-const $ = id => document.getElementById(id);
-const canvas = document.createElement("canvas");
-canvas.width = 80; canvas.height = 60;
-const ctx = canvas.getContext("2d", { willReadFrequently: true });
-let audio, osc, previous, step = 0, danced = 0, jumps = 0, quiet = 0, last = 0;
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+const title = document.getElementById('title');
+const count = document.getElementById('count');
+const btn = document.getElementById('btn');
+let W, H, rockets = [], sparks = [], running = false;
 
-$("set").onclick = async () => {
-  if (!$("time").value) return;
-  audio = new AudioContext();          // kailangan ng click para payagan ang tunog
-  try {
-    $("video").srcObject = await navigator.mediaDevices.getUserMedia({ video: true });
-  } catch (e) {
-    $("msg").textContent = "Payagan muna ang camera.";
-    return;
-  }
-  const [h, m] = $("time").value.split(":").map(Number);
-  const target = new Date();
-  target.setHours(h, m, 0, 0);
-  if (target <= new Date()) target.setDate(target.getDate() + 1);
-  $("setup").hidden = true;
-  $("msg").textContent = "Naka-set: " + $("time").value + ". Huwag isara ang tab.";
-  document.documentElement.requestFullscreen?.();
-  navigator.wakeLock?.request("screen").catch(() => {});
-  const wait = setInterval(() => {
-    if (new Date() >= target) { clearInterval(wait); ring(); }
-  }, 500);
-};
+function resize() {
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+}
+addEventListener('resize', resize);
+resize();
 
-function ring() {
-  osc = audio.createOscillator();
-  const gain = audio.createGain();
-  gain.gain.value = 1;
-  osc.type = "square";
-  osc.connect(gain).connect(audio.destination);
-  osc.start();
-  step = 1;
-  last = performance.now();
-  setInterval(tick, 100);
+const rand = (a, b) => a + Math.random() * (b - a);
+
+// Tunog (gumagana pagkatapos pindutin ang Start)
+let audio;
+function boom() {
+  if (!audio) return;
+  const len = audio.sampleRate * 0.6;
+  const buf = audio.createBuffer(1, len, audio.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const src = audio.createBufferSource(), low = audio.createBiquadFilter(), vol = audio.createGain();
+  src.buffer = buf; low.type = 'lowpass'; low.frequency.value = 800; vol.gain.value = 0.5;
+  src.connect(low).connect(vol).connect(audio.destination);
+  src.start();
 }
 
-// Bahagi ng pixels na gumalaw, sa buong frame at sa itaas ng pulang linya
-function motion() {
-  ctx.drawImage($("video"), 0, 0, 80, 60);
-  const data = ctx.getImageData(0, 0, 80, 60).data;
-  let all = 0, top = 0;
-  if (previous) {
-    for (let i = 0; i < 4800; i++) {
-      if (Math.abs(data[i * 4 + 1] - previous[i * 4 + 1]) > 30) {
-        all++;
-        if (i < 1200) top++;
-      }
-    }
-  }
-  previous = data;
-  return { all: all / 4800, top: top / 1200 };
+function beep() {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = 880; g.gain.value = 0.15;
+  o.connect(g).connect(audio.destination);
+  o.start(); o.stop(audio.currentTime + 0.15);
 }
 
-function tick() {
-  if (step === 0) return;
-  const now = performance.now(), passed = (now - last) / 1000;
-  last = now;
-  audio.resume();
-  osc.frequency.value = Math.floor(now / 300) % 2 ? 1200 : 800;
-  const move = motion();
-
-  if (step === 1) {
-    if (move.all > 0.08) danced += passed;
-    $("msg").textContent = `SUMAYAW KA! 💃 ${Math.floor(danced)}/${DANCE_SECONDS}`;
-    if (danced >= DANCE_SECONDS) {
-      step = 2;
-      $("code").hidden = false;
-      $("msg").textContent = "Pumunta sa CR 🚽 at i-type ang code";
-    }
-  } else if (step === 3) {
-    if (move.top > 0.08 && quiet >= 3) { jumps++; quiet = 0; }
-    else if (move.top < 0.03) quiet++;
-    $("msg").textContent = `TUMALON lampas sa linya! 🐸 ${jumps}/${JUMPS_NEEDED}`;
-    if (jumps >= JUMPS_NEEDED) stop();
-  }
+function launch(x = rand(W * 0.1, W * 0.9), y = rand(H * 0.1, H * 0.5)) {
+  rockets.push({ x, y: H, target: y, hue: rand(0, 360) });
 }
 
-$("code").oninput = () => {
-  if ($("code").value === CR_CODE) {
-    step = 3;
-    $("code").hidden = true;
-    $("line").style.display = "block";
+function explode(r) {
+  for (let i = 0; i < 90; i++) {
+    const a = rand(0, Math.PI * 2), s = rand(0.5, 6);
+    sparks.push({ x: r.x, y: r.target, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, hue: r.hue + rand(-20, 20) });
   }
-};
-
-function stop() {
-  step = 0;
-  osc.stop();
-  $("video").srcObject.getTracks().forEach(t => t.stop());
-  $("line").style.display = "none";
-  $("msg").textContent = "Magaling! Gising ka na. ☀️";
+  boom();
 }
 
-window.onbeforeunload = e => { if (step) e.preventDefault(); };
+function animate() {
+  // binubura nang paunti-unti ang lumang guhit para kita ang background
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over';
+
+  rockets = rockets.filter(r => {
+    r.y -= Math.max(6, H / 70);
+    ctx.fillStyle = `hsl(${r.hue},100%,75%)`;
+    ctx.fillRect(r.x - 2, r.y, 4, 10);
+    if (r.y <= r.target) { explode(r); return false; }
+    return true;
+  });
+
+  sparks = sparks.filter(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.vx *= 0.97; p.vy = p.vy * 0.97 + 0.06;
+    p.life -= 0.012;
+    if (p.life <= 0) return false;
+    ctx.fillStyle = `hsla(${p.hue},100%,65%,${p.life})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+    return true;
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+function fireworks() {
+  count.textContent = '';
+  title.textContent = 'HAPPY NEW YEAR BABY KO! 🥳🥵';
+  title.hidden = false;
+  running = true;
+  document.getElementById('bg').style.backgroundImage = cityBg;
+  for (let i = 0; i < 5; i++) setTimeout(launch, i * 150);
+  setInterval(launch, 500);
+}
+
+btn.addEventListener('click', () => {
+  try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  btn.hidden = true;
+  title.hidden = true;
+  let n = 5;
+  count.textContent = n;
+  beep();
+  const timer = setInterval(() => {
+    n--;
+    if (n > 0) { count.textContent = n; beep(); }
+    else { clearInterval(timer); fireworks(); }
+  }, 1000);
+});
+
+canvas.addEventListener('pointerdown', e => { if (running) launch(e.clientX, e.clientY); });
+
+// ===== Background (Lungsod), lalabas lang pagputok =====
+const svg = body => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMax slice'>${body}</svg>`)}")`;
+
+let stars = '';
+for (let i = 0; i < 130; i++) stars += `<circle cx='${(i * 137) % 400}' cy='${(i * 89) % 600}' r='${0.5 + (i % 3) * 0.4}' fill='white' opacity='${0.3 + (i % 5) * 0.14}'/>`;
+
+let city = '';
+[120,190,90,240,150,210,110,170].forEach((h, i) => {
+  const x = i * 50;
+  city += `<rect x='${x}' y='${800 - h}' width='46' height='${h}' fill='#05060f'/>`;
+  for (let y = 812 - h; y < 780; y += 22)
+    for (let k = 8; k < 40; k += 14)
+      if ((y + k + i) % 3) city += `<rect x='${x + k}' y='${y}' width='6' height='9' fill='#ffd873'/>`;
+});
+
+const cityBg = `${svg(stars + city)}, linear-gradient(#0a0c2a, #4a2a6b)`;
 </script>
 </body>
 </html>
